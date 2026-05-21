@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Buscador de Resoluciones — Interior</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <header>
+        <h1>Resoluciones — Transparencia Activa</h1>
+        <p id="status" class="status">Cargando datos…</p>
+    </header>
+
+    <section class="filters">
+        <div class="filter-group">
+            <label for="filter-nombre">Nombre / Título</label>
+            <input type="text" id="filter-nombre" placeholder="Buscar por nombre…" autocomplete="off" />
+        </div>
+        <div class="filter-group">
+            <label for="filter-numero">N° Resolución</label>
+            <input type="text" id="filter-numero" placeholder="Número exacto…" autocomplete="off" />
+        </div>
+        <div class="filter-group">
+            <label for="filter-anio">Año</label>
+            <select id="filter-anio">
+                <option value="">Todos los años</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <label for="filter-descripcion">Descripción</label>
+            <input type="text" id="filter-descripcion" placeholder="Buscar en descripción…" autocomplete="off" />
+        </div>
+        <div class="filter-group">
+            <label for="filter-seccion">Sección</label>
+            <select id="filter-seccion">
+                <option value="">Todas las secciones</option>
+            </select>
+        </div>
+        <div class="filter-group filter-group--action">
+            <button id="btn-clear" type="button">Limpiar filtros</button>
+        </div>
+    </section>
+
+    <div class="table-meta">
+        <span id="count-label"></span>
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Año</th>
+                    <th>N°</th>
+                    <th>Nombre / Título</th>
+                    <th>Fecha</th>
+                    <th>Fecha Public.</th>
+                    <th>Descripción</th>
+                    <th>Sección</th>
+                    <th>Página</th>
+                    <th>Enlace</th>
+                </tr>
+            </thead>
+            <tbody id="results-body">
+                <tr>
+                    <td colspan="9" class="no-results">Cargando…</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="pagination">
+        <button id="btn-prev" type="button" disabled>&#8592; Anterior</button>
+        <span id="page-label"></span>
+        <button id="btn-next" type="button" disabled>Siguiente &#8594;</button>
+        <span class="pagination-jump">
+            Ir a página
+            <input id="page-jump-input" type="number" min="1" />
+            <button id="btn-jump" type="button">Ir</button>
+        </span>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
